@@ -1,0 +1,11 @@
+check,result,detail
+phase3_baseline_clean,PASS,"0 integrity, arithmetic, aggregate and critical issues"
+core_month_count,PASS,18 months; expected 18
+provider_row_count,PASS,3540
+provider_duplicate_ids,PASS,0
+row_arithmetic_failures,PASS,0
+provider_sum_vs_official_failures,PASS,0
+missing_unexpected_values,PASS,0
+not_applicable_zero_denominator_percentages,INFO,4904
+raw_files_modified,PASS,0; all reads were open-for-read only
+ecds_or_time_series_merged,PASS,0; only monthly XLS Provider Level Data was read

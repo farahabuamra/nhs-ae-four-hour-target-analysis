@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets (never commit)
+.env
+*.key
+*.pem
+
+# Raw source data: re-downloadable, see data/README.md and docs/source_manifest.csv
+data/raw/*
+!data/raw/.gitkeep
+
+# Local working files and production material (not part of the public project)
+logs/
+visual_assets/
+*.zip
+ANALYSIS_LOG.md
+PROJECT_MAP.md
+docs/internal/

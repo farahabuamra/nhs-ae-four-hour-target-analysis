@@ -1,0 +1,15 @@
+metric,value,unit,source,note
+core_period,2025-03 to 2026-08,,phase5_summary.json,18 monthly observations
+performance_start,74.97982473470782,percent,phase5_summary.json,2025-03 official all-type
+performance_end,75.06596913847248,percent,phase5_summary.json,2026-08 official all-type
+performance_net_change,0.08614440376466348,percentage points,phase5_summary.json,end minus start
+performance_low,72.4512093324871,percent,phase5_summary.json,2026-01
+performance_peak,77.11148259734108,percent,phase5_summary.json,2026-03
+peak_to_end_change,-2.045513458868598,percentage points,phase5_monthly_trends.csv,2026-03 peak to 2026-08 end
+attendance_start,2389064,attendances,phase5_summary.json,2025-03
+attendance_end,2344278,attendances,phase5_summary.json,2026-08
+attendance_net_change,-1.8746253762980003,percent,phase5_summary.json,end versus start
+matched_month_mean_performance_change,0.3688945795832386,percentage points,phase5_summary.json,six matched 2025-2026 pairs
+balanced_provider_panel,183,providers,phase5_summary.json,present in all 18 months
+raw_or_prepared_files_modified,0,count,phase5_summary.json,Phase 5 self-check; independently confirmed in final review
+financial_incentive_variables_available,0,count,phase5_summary.json,no incentive or policy variables in prepared tables

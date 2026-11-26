@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this analysis, please cite it as below."
+title: "When Metrics Become Targets: NHS England A&E Four-Hour Performance Investigation"
+type: software
+authors:
+  - family-names: "AbuAmra"
+    given-names: "Farah"
+date-released: "2026-11-26"
+url: "https://github.com/farahabuamra/nhs-ae-four-hour-target-analysis"
+license: MIT
+keywords:
+  - healthcare analytics
+  - NHS England
+  - A&E
+  - performance indicators
+  - Goodhart's law

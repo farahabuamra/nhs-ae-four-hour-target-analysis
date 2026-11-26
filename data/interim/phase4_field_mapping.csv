@@ -1,0 +1,25 @@
+standard_field,source_group,source_label,source_column_excel,data_type,numerator_field,denominator_field,transformation_rule
+attendances_type1,A&E attendances,Type 1 Departments - Major A&E,4,count,,,preserve numeric value
+attendances_type2,A&E attendances,Type 2 Departments - Single Specialty,5,count,,,preserve numeric value
+attendances_type3,A&E attendances,Type 3 Departments - Other A&E/Minor Injury Unit,6,count,,,preserve numeric value
+attendances_total,A&E attendances,Total attendances,7,count,,,preserve official total
+under4_type1,"A&E attendances less than 4 hours from arrival to admission, transfer or discharge",Type 1 Departments - Major A&E,8,count,,,preserve source-specific under-4 label
+under4_type2,"A&E attendances less than 4 hours from arrival to admission, transfer or discharge",Type 2 Departments - Single Specialty,9,count,,,preserve source-specific under-4 label
+under4_type3,"A&E attendances less than 4 hours from arrival to admission, transfer or discharge",Type 3 Departments - Other A&E/Minor Injury Unit,10,count,,,preserve source-specific under-4 label
+under4_total,"A&E attendances less than 4 hours from arrival to admission, transfer or discharge",Total Attendances < 4 hours,11,count,,,preserve official numerator
+over4_type1,"A&E attendances greater than 4 hours from arrival to admission, transfer or discharge",Type 1 Departments - Major A&E,12,count,,,preserve source-specific over-4 label
+over4_type2,"A&E attendances greater than 4 hours from arrival to admission, transfer or discharge",Type 2 Departments - Single Specialty,13,count,,,preserve source-specific over-4 label
+over4_type3,"A&E attendances greater than 4 hours from arrival to admission, transfer or discharge",Type 3 Departments - Other A&E/Minor Injury Unit,14,count,,,preserve source-specific over-4 label
+over4_total,"A&E attendances greater than 4 hours from arrival to admission, transfer or discharge",Total Attendances > 4 hours,15,count,,,preserve official complement
+pct_in_4h_all_official,Percentage of attendances within 4 hours,Percentage in 4 hours or less (all),16,percentage,under4_total,attendances_total,preserve official value; independently derived value added separately
+pct_in_4h_type1_official,Percentage of attendances within 4 hours,Percentage in 4 hours or less (type 1),17,percentage,under4_type1,attendances_type1,preserve official value; independently derived value added separately
+pct_in_4h_type2_official,Percentage of attendances within 4 hours,Percentage in 4 hours or less (type 2),18,percentage,under4_type2,attendances_type2,preserve official value; blank with zero denominator status where not reported
+pct_in_4h_type3_official,Percentage of attendances within 4 hours,Percentage in 4 hours or less (type 3),19,percentage,under4_type3,attendances_type3,preserve official value; blank with zero denominator status where not reported
+emergency_admissions_via_type1,Emergency Admissions,Emergency Admissions via Type 1 A&E,20,count,,,preserve numeric value
+emergency_admissions_via_type2,Emergency Admissions,Emergency Admissions via Type 2 A&E,21,count,,,preserve numeric value
+emergency_admissions_via_type3_and4,Emergency Admissions,Emergency Admissions via Type 3 and 4 A&E,22,count,,,preserve numeric value
+emergency_admissions_via_ae_total,Emergency Admissions,Total Emergency Admissions via A&E,23,count,,,preserve official total
+other_emergency_admissions,Emergency Admissions,Other Emergency admissions (i.e not via A&E),24,count,,,preserve numeric value
+emergency_admissions_total,Emergency Admissions,Total Emergency Admissions,25,count,,,preserve official total
+dta_over4_count,,Number of patients spending >4 hours from decision to admit to admission,26,count,,,preserve numeric value
+dta_over12_count,,Number of patients spending >12 hours from decision to admit to admission,27,count,,,preserve numeric value

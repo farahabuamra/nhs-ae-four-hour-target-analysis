@@ -1,0 +1,8 @@
+classification,statement,source_files
+Demonstrates,"Official reported performance was 74.97982473470782% at the start and 75.06596913847248% at the end, a net +0.08614440376466348 pp.",phase5_summary.json; phase5_monthly_trends.csv
+Demonstrates,March 2026 peaked at 77.11148259734108% and ended 2.045513458868598 pp below that peak by August 2026.,phase5_monthly_trends.csv; phase5_matched_months.csv
+Demonstrates,"The January-to-March rebound decomposes into +4.29892666863843 pp within-type, +0.4317608688926643 pp mix and -0.07041427267710752 pp interaction.",phase5_composition_decomposition.csv
+Suggests,"All-type and Type 1 results differ, and the all-type headline hides much weaker reported Type 1 performance among providers.",phase5_provider_distribution.csv; phase5_monthly_trends.csv
+Suggests,The volume-performance relationship depends on the level of analysis and should not be reduced to a single correlation.,phase5_relationships.csv
+Not established,"Better reported four-hour performance does not establish better clinical quality, patient outcomes or patient experience.",phase5_findings.md; phase5_metric_definitions.csv
+Not established,"The March 2026 rebound was not attributed to financial incentives because no incentive, tariff, penalty, contract or policy variable is available.",phase5_findings.md; phase5_summary.json

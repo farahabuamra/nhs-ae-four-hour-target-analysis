@@ -1,0 +1,7 @@
+chart_id,filename,purpose,source_tables
+fig1,phase6_fig1_performance_trend.png,"Reported four-hour performance trend, March 2025-August 2026",phase5_monthly_trends.csv; phase5_summary.json
+fig2,phase6_fig2_volume_and_performance.png,Monthly attendance volume and performance on aligned panels,phase5_monthly_trends.csv; phase5_monthly_changes.csv
+fig3,phase6_fig3_march_peak_reversal.png,March 2026 peak and subsequent reversal with matched-month comparison,phase5_monthly_trends.csv; phase5_matched_months.csv
+fig4,phase6_fig4_decomposition.png,"Within-type, mix and interaction effects for two comparisons",phase5_composition_decomposition.csv
+fig5,phase6_fig5_department_types.png,National type-specific performance and August provider distribution,phase5_monthly_trends.csv; phase5_provider_distribution.csv
+fig6,phase6_fig6_association_levels.png,Volume-performance associations by level of analysis with 95% intervals,phase5_relationships.csv

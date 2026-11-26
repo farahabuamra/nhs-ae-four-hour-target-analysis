@@ -1,0 +1,12 @@
+metric,definition,numerator,denominator,period,source
+attendances_total_official,"Official England total A&E attendances from national table, one row per month",,,2025-03..2026-08,phase4_national_monthly.csv
+pct_in_4h_all_official,"Official reported percentage of all attendances seen within four hours, stored as decimal fraction and displayed as percent",under4_total,attendances_total,2025-03..2026-08,phase4_national_monthly.csv
+pct_in_4h_all_derived,Independently calculated under4_total / attendances_total; comparison aid only,under4_total,attendances_total,2025-03..2026-08,phase4_national_monthly.csv
+pct_in_4h_type1_official,Official four-hour percentage for Type 1 major A&E departments,under4_type1,attendances_type1,2025-03..2026-08,phase4_national_monthly.csv
+attendance_share_by_type,Type-specific attendances divided by official total attendances in the same month,attendances_typeN,attendances_total,2025-03..2026-08,phase4_national_monthly.csv
+mom_volume_change_pct,(attendances_total_t / attendances_total_t-1 - 1) * 100,,,2025-04..2026-08,derived
+mom_performance_change_pp,(official_pct_t - official_pct_t-1) * 100 percentage points,,,2025-04..2026-08,derived
+zero_denominator_NA,"Official percentage cell blank with denominator zero; excluded from all performance statistics, never treated as zero performance",,,2025-03..2026-08,phase4_provider_monthly.csv
+matched_month_change,"Same calendar month in 2026 versus 2025, month suffix 03..08, to limit seasonal confounding",,,2025-03..2025-08 vs 2026-03..2026-08,derived
+shift_share_decomposition,"Change in all-type percentage split into within-type, mix and interaction effects using start and end attendance shares",,,selected comparisons,derived
+historical_annual_context,"Annual England-level four-hour percentage from England Time Series, context only and not directly comparable with monthly Sitrep",Total Attendances < 4 hours,Total attendances,selected financial years,raw time-series XLS

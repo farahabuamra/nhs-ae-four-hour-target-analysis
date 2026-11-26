@@ -1,0 +1,7 @@
+analysis,n,pearson_r,ci95_low,ci95_high,spearman_rho,note
+monthly_level_volume_vs_all_performance,18,0.3742712064336159,-0.11220514903199316,0.7160257808385322,0.42002063983488136,18 monthly points; seasonality and trend not removed
+monthly_change_volume_vs_all_performance,17,0.35158024810651267,-0.15530953111071322,0.7119209121256243,-0.02450980392156863,17 month-to-month changes
+matched_month_changes,6,-0.9203981882624002,-0.991413616989334,-0.4301166130731717,-0.7142857142857143,6 calendar-month-matched 2026 vs 2025 pairs
+provider_month_reported,3131,-0.5461914040272418,-0.5703094498976526,-0.5211324574130719,-0.5633287724447775,"balanced 183-provider panel, reported rows only; zero-denominator values excluded; observations clustered by provider"
+within_provider_first_difference,2956,0.1170426116300752,0.08133391324531793,0.15245122284508025,0.012471120312968308,balanced 183-provider panel; within-provider monthly changes
+provider_start_to_end_change,174,0.17104915325384748,0.02286106268861949,0.3118825278035587,0.07891951916799937,providers with reported all-type percentages at both endpoints; zero-denominator endpoints excluded; cross-sectional

@@ -1,0 +1,15 @@
+{
+  "rules": [
+    "R1: Use Provider Level Data only; fixed group row 15 and header row 16 were validated across all 20 monthly workbooks in Phase 3.",
+    "R2: Parse metadata Period from the workbook and require it to match source_manifest.csv; accept four-digit and two-digit years.",
+    "R3: One output row is one provider code in one reporting month; the England row is excluded from the provider table and copied to a separate national table.",
+    "R4: Standard field names are documented with their original group and cell label; original provider name and region strings are preserved alongside trimmed versions.",
+    "R5: Genuine zeros stay zero; official percentages shown as blank or '-' with a zero denominator are labelled not_applicable_zero_denominator; no imputation, suppression handling or silent deletion is applied.",
+    "R6: Official four-hour percentages are preserved; independently derived percentages and differences are added with separate names.",
+    "R7: Core output covers 2025-03 through 2026-08; September and October 2026 remain untouched in data/raw and outside the core table.",
+    "R8: ECDS and England Time Series files are not read into, merged into, or used to modify the primary analytical dataset.",
+    "R9: Duplicate provider codes, arithmetic mismatches and provider-sum mismatches against official England rows are treated as failures.",
+    "R10: All source paths use read-only access; no file in data/raw is modified."
+  ],
+  "phase3_baseline_ok": true
+}

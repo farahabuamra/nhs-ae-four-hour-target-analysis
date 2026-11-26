@@ -1,0 +1,2185 @@
+{
+  "summary": {
+    "manifest_rows": 46,
+    "raw_files": 46,
+    "integrity_failures": 0,
+    "extra_files": [],
+    "missing_files": [],
+    "monthly_xls_checked": 20,
+    "monthly_csv_checked": 20,
+    "ecds_checked": 2,
+    "header_mismatches": [],
+    "sheet_mismatches": [],
+    "period_failures": [],
+    "csv_period_failures": [],
+    "csv_duplicate_periods": [],
+    "csv_suppressed_periods": [],
+    "csv_blank_periods": [],
+    "csv_xls_difference_periods": [],
+    "arithmetic_failures": [],
+    "percentage_failures": [],
+    "aggregate_failures": [],
+    "duplicate_code_rows": [],
+    "missing_numeric_rows": [],
+    "apr_jul_revision_ok": true,
+    "critical_issues": 0,
+    "important_issues": 2,
+    "minor_issues": 10
+  },
+  "issues": [
+    {
+      "id": "V-01",
+      "classification": "Minor",
+      "area": "File and structural integrity",
+      "finding": "Manifest files checked: 46; hash/size failures: 0; extra raw files: 0; missing raw files: 0.",
+      "evidence": "docs/source_manifest.csv and SHA-256 checks over data/raw/",
+      "decision": "No raw file changes; proceed if all PASS."
+    },
+    {
+      "id": "V-02",
+      "classification": "Minor",
+      "area": "Monthly XLS schema",
+      "finding": "Header signature mismatches: 0; sheet-list mismatches: 0.",
+      "evidence": "Row 16 columns B:AB and BOUNDSHEET records across 20 monthly XLS files.",
+      "decision": "Use the observed schema only; harmonisation is a Phase 4 decision."
+    },
+    {
+      "id": "V-03",
+      "classification": "Minor",
+      "area": "Period consistency",
+      "finding": "XLS metadata period mismatches: 0; CSV period mismatches: 0.",
+      "evidence": "Metadata Period cell versus manifest period; CSV Period values.",
+      "decision": "Reject any month whose file period and metadata disagree before Phase 4."
+    },
+    {
+      "id": "V-04",
+      "classification": "Minor",
+      "area": "Four-hour arithmetic",
+      "finding": "Row arithmetic failures: 0; percentage/denominator failures: 0.",
+      "evidence": "Provider Level Data all-type and type-specific counts and percentages.",
+      "decision": "If failures exist, do not use affected rows without a documented decision."
+    },
+    {
+      "id": "V-05",
+      "classification": "Minor",
+      "area": "Provider vs national aggregate",
+      "finding": "Monthly files with provider-sum vs England-row differences: 0.",
+      "evidence": "Sum of provider rows compared with the England row for columns D:AB.",
+      "decision": "If differences exist, identify excluded provider classes before aggregation."
+    },
+    {
+      "id": "V-06",
+      "classification": "Minor",
+      "area": "Duplicate provider codes",
+      "finding": "Monthly files with duplicate provider codes: 0.",
+      "evidence": "Org/provider codes within each Provider Level Data sheet.",
+      "decision": "Do not group by code alone in Phase 4 if duplicates are present."
+    },
+    {
+      "id": "V-07",
+      "classification": "Minor",
+      "area": "Missing, suppressed, and unexpected numeric values",
+      "finding": "Rows with blank/non-numeric required numeric cells: 0; CSV suppressed markers: 0; CSV blank cells: 0.",
+      "evidence": "Provider Level Data numeric columns D:AB and CSV cell scan.",
+      "decision": "No imputation; preserve blanks and suppressed markers as-is."
+    },
+    {
+      "id": "V-08",
+      "classification": "Minor",
+      "area": "XLS vs CSV comparability",
+      "finding": "CSV/XLS attendance-total differences after adding booked-appointment columns: 0 months; CSV header signatures: 1.",
+      "evidence": "CSV rows exclude the explicit TOTAL row; attendance plus booked-appointment columns compared with XLS Provider Level Data totals.",
+      "decision": "Keep CSV as supporting count export; do not substitute for XLS percentages."
+    },
+    {
+      "id": "V-09",
+      "classification": "Important",
+      "area": "ECDS caveats and denominator",
+      "finding": "ECDS files remain provisional/experimental with small-site exclusion, suppression and rounding; performance uses an ECDS Type 1 & 2 denominator.",
+      "evidence": "ECDS xlsx sheet text and 4 Hour Performance England row.",
+      "decision": "Keep ECDS separate from monthly Sitrep in Phase 4."
+    },
+    {
+      "id": "V-10",
+      "classification": "Minor",
+      "area": "England Time Series",
+      "finding": "Time-series period monotonic: True; October 2026 cross-check total match: True.",
+      "evidence": "Monthly Time Series Activity/Performance sheets versus October monthly XLS.",
+      "decision": "Use time series only for long-run context with its documented caveats."
+    },
+    {
+      "id": "V-11",
+      "classification": "Minor",
+      "area": "April-July metadata",
+      "finding": "April-July 2026 revision metadata cell check: PASS.",
+      "evidence": "Metadata rows 2-12 in April, May, June and July monthly XLS files.",
+      "decision": "Close the Phase 2 metadata caveat if PASS."
+    },
+    {
+      "id": "V-12",
+      "classification": "Important",
+      "area": "Four-hour wording boundary",
+      "finding": "Official prose says 'within four hours of arrival'; source workbooks use '< 4 hours', '4 hours or less', and 'within 4 hours'. Exact boundary at four hours was not confirmed from official definitions.",
+      "evidence": "source_register.md official quote; data_dictionary.md field-mapping decision.",
+      "decision": "Keep source-specific labels; do not harmonise wording in Phase 4 without approval."
+    }
+  ],
+  "file_integrity": [
+    {
+      "period": "2025-04",
+      "family": "Monthly A&E Return",
+      "file_name": "April-2025-AE-by-provider-sfo2q-revised.xls",
+      "expected_bytes": 436736,
+      "actual_bytes": 436736,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-04",
+      "family": "Monthly A&E Return",
+      "file_name": "April-2025-CSV-revised.csv",
+      "expected_bytes": 28844,
+      "actual_bytes": 28844,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-04",
+      "family": "Monthly A&E Return",
+      "file_name": "April-2026-Revised-12.11.26-CSV-28KB-aW27FD.csv",
+      "expected_bytes": 27916,
+      "actual_bytes": 27916,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-04",
+      "family": "Monthly A&E Return",
+      "file_name": "April-26-AE-Revised-12.11.26-XLS-426KB-by-provider-NNZy9.xls",
+      "expected_bytes": 436224,
+      "actual_bytes": 436224,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-08",
+      "family": "Monthly A&E Return",
+      "file_name": "August-2025-AE-by-provider-0G7Wh-revised-v2-1.xls",
+      "expected_bytes": 442880,
+      "actual_bytes": 442880,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-08",
+      "family": "Monthly A&E Return",
+      "file_name": "August-2025-CSV-revised.csv",
+      "expected_bytes": 29338,
+      "actual_bytes": 29338,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-08",
+      "family": "Monthly A&E Return",
+      "file_name": "August-2026-Revised-12.11.26-CSV-28KB-Pq49Sq.csv",
+      "expected_bytes": 28181,
+      "actual_bytes": 28181,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-08",
+      "family": "Monthly A&E Return",
+      "file_name": "August-26-AE-Revised-12.11.26-XLS-423KB-by-provider-AA43hu.xls",
+      "expected_bytes": 432640,
+      "actual_bytes": 432640,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-12",
+      "family": "Monthly A&E Return",
+      "file_name": "December-2025-AE-by-provider-revised-F5epgl.xls",
+      "expected_bytes": 437248,
+      "actual_bytes": 437248,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-10",
+      "family": "ECDS",
+      "file_name": "ECDS_Activity_Provisional_Oct_2026-11-05_060845_JDRLP9.xlsx",
+      "expected_bytes": 745303,
+      "actual_bytes": 745303,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-10",
+      "family": "ECDS",
+      "file_name": "ECDS_Performance_Provisional_Oct_2026-11-05_053934_97BJA4.xlsx",
+      "expected_bytes": 187729,
+      "actual_bytes": 187729,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-10",
+      "family": "ECDS Commentary",
+      "file_name": "ECDS_Supplementary_Analysis_Statistical_Commentary_October_2026_6L2V1N.pdf",
+      "expected_bytes": 134141,
+      "actual_bytes": 134141,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-02",
+      "family": "Monthly A&E Return",
+      "file_name": "February-2026-AE-by-provider-lopYX.xls",
+      "expected_bytes": 437760,
+      "actual_bytes": 437760,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-02",
+      "family": "Monthly A&E Return",
+      "file_name": "February-2026-CSV-Dl8t54.csv",
+      "expected_bytes": 29315,
+      "actual_bytes": 29315,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-07",
+      "family": "Monthly A&E Return",
+      "file_name": "July-2025-AE-by-provider-iX1Zj-revised.xls",
+      "expected_bytes": 439808,
+      "actual_bytes": 439808,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-07",
+      "family": "Monthly A&E Return",
+      "file_name": "July-2025-CSV-revised.csv",
+      "expected_bytes": 28992,
+      "actual_bytes": 28992,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-07",
+      "family": "Monthly A&E Return",
+      "file_name": "July-2026-Revised-12.11.26-CSV-28KB-ws81YT.csv",
+      "expected_bytes": 27844,
+      "actual_bytes": 27844,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-07",
+      "family": "Monthly A&E Return",
+      "file_name": "July-26-AE-Revised-12.11.26-XLS-423KB-by-provider-ytS5f.xls",
+      "expected_bytes": 433152,
+      "actual_bytes": 433152,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-06",
+      "family": "Monthly A&E Return",
+      "file_name": "June-2025-AE-by-provider-CkkTE-revised.xls",
+      "expected_bytes": 439808,
+      "actual_bytes": 439808,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-06",
+      "family": "Monthly A&E Return",
+      "file_name": "June-2025-CSV-revised.csv",
+      "expected_bytes": 28968,
+      "actual_bytes": 28968,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-06",
+      "family": "Monthly A&E Return",
+      "file_name": "June-2026-Revised-12.11.26-CSV-28KB-Re79AS.csv",
+      "expected_bytes": 27989,
+      "actual_bytes": 27989,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-06",
+      "family": "Monthly A&E Return",
+      "file_name": "June-26-AE-Revised-12.11.26-XLS-425KB-by-provider-6blE0.xls",
+      "expected_bytes": 434688,
+      "actual_bytes": 434688,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-03",
+      "family": "Monthly A&E Return",
+      "file_name": "March-2025-AE-by-provider-cAki3.xls",
+      "expected_bytes": 436736,
+      "actual_bytes": 436736,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-03",
+      "family": "Monthly A&E Return",
+      "file_name": "March-2026-AE-by-provider-sJh4x.xls",
+      "expected_bytes": 439296,
+      "actual_bytes": 439296,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-05",
+      "family": "Monthly A&E Return",
+      "file_name": "May-2025-AE-by-provider-RIgsW-revised.xls",
+      "expected_bytes": 438784,
+      "actual_bytes": 438784,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-05",
+      "family": "Monthly A&E Return",
+      "file_name": "May-2025-CSV-revised.csv",
+      "expected_bytes": 28685,
+      "actual_bytes": 28685,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-05",
+      "family": "Monthly A&E Return",
+      "file_name": "May-2026-AE-Revised-12.11.26-XLS-424KB-by-provider-4bxDb.xls",
+      "expected_bytes": 434176,
+      "actual_bytes": 434176,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-05",
+      "family": "Monthly A&E Return",
+      "file_name": "May-2026-Revised-12.11.26-CSV-28KB-Ea65dF.csv",
+      "expected_bytes": 27772,
+      "actual_bytes": 27772,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-12",
+      "family": "Monthly A&E Return",
+      "file_name": "Monthly-AE-December-2025-revised-g9Hy6.csv",
+      "expected_bytes": 29351,
+      "actual_bytes": 29351,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-01",
+      "family": "Monthly A&E Return",
+      "file_name": "Monthly-AE-January-2026-Provider-revised-lqb32.xls",
+      "expected_bytes": 437760,
+      "actual_bytes": 437760,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-01",
+      "family": "Monthly A&E Return",
+      "file_name": "Monthly-AE-January-2026-revised-3dker.csv",
+      "expected_bytes": 29188,
+      "actual_bytes": 29188,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-03",
+      "family": "Monthly A&E Return",
+      "file_name": "Monthly-AE-March-2025.csv",
+      "expected_bytes": 28883,
+      "actual_bytes": 28883,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-03",
+      "family": "Monthly A&E Return",
+      "file_name": "Monthly-AE-March-2026-revised-flkg42.csv",
+      "expected_bytes": 28953,
+      "actual_bytes": 28953,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-11",
+      "family": "Monthly A&E Return",
+      "file_name": "Monthly-AE-Nov-25-CSV-revised.csv",
+      "expected_bytes": 29327,
+      "actual_bytes": 29327,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-10",
+      "family": "Monthly A&E Return",
+      "file_name": "Monthly-AE-October-2025-revised-fly02sk.csv",
+      "expected_bytes": 29143,
+      "actual_bytes": 29143,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2010-08..2026-10",
+      "family": "England Time Series",
+      "file_name": "Monthly-AE-Time-Series-October-2026-Es49Qw.xls",
+      "expected_bytes": 455168,
+      "actual_bytes": 455168,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-11",
+      "family": "Monthly A&E Return",
+      "file_name": "November-2025-AE-by-provider-revised-98BKJ.xls",
+      "expected_bytes": 437248,
+      "actual_bytes": 437248,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-10",
+      "family": "Monthly A&E Return",
+      "file_name": "October-2025-AE-by-provider-XzO71.xls",
+      "expected_bytes": 437248,
+      "actual_bytes": 437248,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-10",
+      "family": "Monthly A&E Return",
+      "file_name": "October-2026-CSV-WD35qg.csv",
+      "expected_bytes": 28245,
+      "actual_bytes": 28245,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-10",
+      "family": "Monthly A&E Return",
+      "file_name": "October-26-AE-by-provider-00Qp3.xls",
+      "expected_bytes": 431104,
+      "actual_bytes": 431104,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2010-08..2026-10",
+      "family": "England Time Series",
+      "file_name": "Quarterly-Annual-Time-Series-Sw39Tc-Revised-12.11.26-XLS-178KB-after.xls",
+      "expected_bytes": 182272,
+      "actual_bytes": 182272,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-09",
+      "family": "Monthly A&E Return",
+      "file_name": "September-2025-AE-by-provider-eEVFy-revised.xls",
+      "expected_bytes": 439808,
+      "actual_bytes": 439808,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-09",
+      "family": "Monthly A&E Return",
+      "file_name": "September-2025-CSV-revised.csv",
+      "expected_bytes": 29977,
+      "actual_bytes": 29977,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-09",
+      "family": "Monthly A&E Return",
+      "file_name": "September-2026-CSV-Re72Eh.csv",
+      "expected_bytes": 28797,
+      "actual_bytes": 28797,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-09",
+      "family": "Monthly A&E Return",
+      "file_name": "September-26-AE-by-provider-B5lUR.xls",
+      "expected_bytes": 433152,
+      "actual_bytes": 433152,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-10",
+      "family": "Monthly Commentary",
+      "file_name": "Statistical-commentary-October-2026-DW43tf-1.pdf",
+      "expected_bytes": 243636,
+      "actual_bytes": 243636,
+      "bytes_ok": true,
+      "sha256_ok": true,
+      "status": "PASS"
+    }
+  ],
+  "monthly_checks": [
+    {
+      "period": "2025-04",
+      "file_name": "April-2025-AE-by-provider-sfo2q-revised.xls",
+      "sheet_count": 7,
+      "provider_rows": 198,
+      "headers_ok": true,
+      "period_ok": true,
+      "duplicate_codes": 0,
+      "arithmetic_failures": 0,
+      "percentage_failures": 0,
+      "missing_or_non_numeric": 0,
+      "aggregate_failures": 0,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-04",
+      "file_name": "April-26-AE-Revised-12.11.26-XLS-426KB-by-provider-NNZy9.xls",
+      "sheet_count": 8,
+      "provider_rows": 190,
+      "headers_ok": true,
+      "period_ok": true,
+      "duplicate_codes": 0,
+      "arithmetic_failures": 0,
+      "percentage_failures": 0,
+      "missing_or_non_numeric": 0,
+      "aggregate_failures": 0,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-08",
+      "file_name": "August-2025-AE-by-provider-0G7Wh-revised-v2-1.xls",
+      "sheet_count": 7,
+      "provider_rows": 201,
+      "headers_ok": true,
+      "period_ok": true,
+      "duplicate_codes": 0,
+      "arithmetic_failures": 0,
+      "percentage_failures": 0,
+      "missing_or_non_numeric": 0,
+      "aggregate_failures": 0,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-08",
+      "file_name": "August-26-AE-Revised-12.11.26-XLS-423KB-by-provider-AA43hu.xls",
+      "sheet_count": 8,
+      "provider_rows": 191,
+      "headers_ok": true,
+      "period_ok": true,
+      "duplicate_codes": 0,
+      "arithmetic_failures": 0,
+      "percentage_failures": 0,
+      "missing_or_non_numeric": 0,
+      "aggregate_failures": 0,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-12",
+      "file_name": "December-2025-AE-by-provider-revised-F5epgl.xls",
+      "sheet_count": 7,
+      "provider_rows": 197,
+      "headers_ok": true,
+      "period_ok": true,
+      "duplicate_codes": 0,
+      "arithmetic_failures": 0,
+      "percentage_failures": 0,
+      "missing_or_non_numeric": 0,
+      "aggregate_failures": 0,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-02",
+      "file_name": "February-2026-AE-by-provider-lopYX.xls",
+      "sheet_count": 7,
+      "provider_rows": 197,
+      "headers_ok": true,
+      "period_ok": true,
+      "duplicate_codes": 0,
+      "arithmetic_failures": 0,
+      "percentage_failures": 0,
+      "missing_or_non_numeric": 0,
+      "aggregate_failures": 0,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-07",
+      "file_name": "July-2025-AE-by-provider-iX1Zj-revised.xls",
+      "sheet_count": 7,
+      "provider_rows": 201,
+      "headers_ok": true,
+      "period_ok": true,
+      "duplicate_codes": 0,
+      "arithmetic_failures": 0,
+      "percentage_failures": 0,
+      "missing_or_non_numeric": 0,
+      "aggregate_failures": 0,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-07",
+      "file_name": "July-26-AE-Revised-12.11.26-XLS-423KB-by-provider-ytS5f.xls",
+      "sheet_count": 8,
+      "provider_rows": 191,
+      "headers_ok": true,
+      "period_ok": true,
+      "duplicate_codes": 0,
+      "arithmetic_failures": 0,
+      "percentage_failures": 0,
+      "missing_or_non_numeric": 0,
+      "aggregate_failures": 0,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-06",
+      "file_name": "June-2025-AE-by-provider-CkkTE-revised.xls",
+      "sheet_count": 7,
+      "provider_rows": 201,
+      "headers_ok": true,
+      "period_ok": true,
+      "duplicate_codes": 0,
+      "arithmetic_failures": 0,
+      "percentage_failures": 0,
+      "missing_or_non_numeric": 0,
+      "aggregate_failures": 0,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-06",
+      "file_name": "June-26-AE-Revised-12.11.26-XLS-425KB-by-provider-6blE0.xls",
+      "sheet_count": 8,
+      "provider_rows": 192,
+      "headers_ok": true,
+      "period_ok": true,
+      "duplicate_codes": 0,
+      "arithmetic_failures": 0,
+      "percentage_failures": 0,
+      "missing_or_non_numeric": 0,
+      "aggregate_failures": 0,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-03",
+      "file_name": "March-2025-AE-by-provider-cAki3.xls",
+      "sheet_count": 7,
+      "provider_rows": 198,
+      "headers_ok": true,
+      "period_ok": true,
+      "duplicate_codes": 0,
+      "arithmetic_failures": 0,
+      "percentage_failures": 0,
+      "missing_or_non_numeric": 0,
+      "aggregate_failures": 0,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-03",
+      "file_name": "March-2026-AE-by-provider-sJh4x.xls",
+      "sheet_count": 7,
+      "provider_rows": 199,
+      "headers_ok": true,
+      "period_ok": true,
+      "duplicate_codes": 0,
+      "arithmetic_failures": 0,
+      "percentage_failures": 0,
+      "missing_or_non_numeric": 0,
+      "aggregate_failures": 0,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-05",
+      "file_name": "May-2025-AE-by-provider-RIgsW-revised.xls",
+      "sheet_count": 7,
+      "provider_rows": 200,
+      "headers_ok": true,
+      "period_ok": true,
+      "duplicate_codes": 0,
+      "arithmetic_failures": 0,
+      "percentage_failures": 0,
+      "missing_or_non_numeric": 0,
+      "aggregate_failures": 0,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-05",
+      "file_name": "May-2026-AE-Revised-12.11.26-XLS-424KB-by-provider-4bxDb.xls",
+      "sheet_count": 8,
+      "provider_rows": 192,
+      "headers_ok": true,
+      "period_ok": true,
+      "duplicate_codes": 0,
+      "arithmetic_failures": 0,
+      "percentage_failures": 0,
+      "missing_or_non_numeric": 0,
+      "aggregate_failures": 0,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-01",
+      "file_name": "Monthly-AE-January-2026-Provider-revised-lqb32.xls",
+      "sheet_count": 7,
+      "provider_rows": 197,
+      "headers_ok": true,
+      "period_ok": true,
+      "duplicate_codes": 0,
+      "arithmetic_failures": 0,
+      "percentage_failures": 0,
+      "missing_or_non_numeric": 0,
+      "aggregate_failures": 0,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-11",
+      "file_name": "November-2025-AE-by-provider-revised-98BKJ.xls",
+      "sheet_count": 7,
+      "provider_rows": 197,
+      "headers_ok": true,
+      "period_ok": true,
+      "duplicate_codes": 0,
+      "arithmetic_failures": 0,
+      "percentage_failures": 0,
+      "missing_or_non_numeric": 0,
+      "aggregate_failures": 0,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-10",
+      "file_name": "October-2025-AE-by-provider-XzO71.xls",
+      "sheet_count": 7,
+      "provider_rows": 197,
+      "headers_ok": true,
+      "period_ok": true,
+      "duplicate_codes": 0,
+      "arithmetic_failures": 0,
+      "percentage_failures": 0,
+      "missing_or_non_numeric": 0,
+      "aggregate_failures": 0,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-10",
+      "file_name": "October-26-AE-by-provider-00Qp3.xls",
+      "sheet_count": 8,
+      "provider_rows": 191,
+      "headers_ok": true,
+      "period_ok": true,
+      "duplicate_codes": 0,
+      "arithmetic_failures": 0,
+      "percentage_failures": 0,
+      "missing_or_non_numeric": 0,
+      "aggregate_failures": 0,
+      "status": "PASS"
+    },
+    {
+      "period": "2025-09",
+      "file_name": "September-2025-AE-by-provider-eEVFy-revised.xls",
+      "sheet_count": 7,
+      "provider_rows": 201,
+      "headers_ok": true,
+      "period_ok": true,
+      "duplicate_codes": 0,
+      "arithmetic_failures": 0,
+      "percentage_failures": 0,
+      "missing_or_non_numeric": 0,
+      "aggregate_failures": 0,
+      "status": "PASS"
+    },
+    {
+      "period": "2026-09",
+      "file_name": "September-26-AE-by-provider-B5lUR.xls",
+      "sheet_count": 8,
+      "provider_rows": 191,
+      "headers_ok": true,
+      "period_ok": true,
+      "duplicate_codes": 0,
+      "arithmetic_failures": 0,
+      "percentage_failures": 0,
+      "missing_or_non_numeric": 0,
+      "aggregate_failures": 0,
+      "status": "PASS"
+    }
+  ],
+  "period_failures": [],
+  "arithmetic_failures": [],
+  "percentage_failures": [],
+  "aggregate_failures": [],
+  "duplicate_code_rows": [],
+  "missing_numeric_rows": [],
+  "header_mismatches": [],
+  "sheet_mismatches": [],
+  "metadata_rows": [
+    {
+      "period": "2025-04",
+      "file_name": "April-2025-AE-by-provider-sfo2q-revised.xls",
+      "title": "A&E Attendances & Emergency Admission monthly statistics, NHS and independent sector organisations in England",
+      "period_label": "April 2025",
+      "source": "SDCS data collection - MSitAE",
+      "basis": "Provider",
+      "published": "15th May 2025",
+      "revised": "13th November 2025",
+      "status": "Published"
+    },
+    {
+      "period": "2026-04",
+      "file_name": "April-26-AE-Revised-12.11.26-XLS-426KB-by-provider-NNZy9.xls",
+      "title": "A&E Attendances & Emergency Admission monthly statistics, NHS and independent sector organisations in England",
+      "period_label": "April 2026",
+      "source": "SDCS data collection - MSitAE",
+      "basis": "Provider",
+      "published": "14th May 2026",
+      "revised": "12th November 2026",
+      "status": "Published"
+    },
+    {
+      "period": "2025-08",
+      "file_name": "August-2025-AE-by-provider-0G7Wh-revised-v2-1.xls",
+      "title": "A&E Attendances & Emergency Admission monthly statistics, NHS and independent sector organisations in England",
+      "period_label": "August 2025",
+      "source": "SDCS data collection - MSitAE",
+      "basis": "Provider",
+      "published": "11th September 2025",
+      "revised": "17th November 2025",
+      "status": "Published"
+    },
+    {
+      "period": "2026-08",
+      "file_name": "August-26-AE-Revised-12.11.26-XLS-423KB-by-provider-AA43hu.xls",
+      "title": "A&E Attendances & Emergency Admission monthly statistics, NHS and independent sector organisations in England",
+      "period_label": "August 2026",
+      "source": "SDCS data collection - MSitAE",
+      "basis": "Provider",
+      "published": "10th September 2026",
+      "revised": "12th November 2026",
+      "status": "Published"
+    },
+    {
+      "period": "2025-12",
+      "file_name": "December-2025-AE-by-provider-revised-F5epgl.xls",
+      "title": "A&E Attendances & Emergency Admission monthly statistics, NHS and independent sector organisations in England",
+      "period_label": "December 2025",
+      "source": "SDCS data collection - MSitAE",
+      "basis": "Provider",
+      "published": "15th January 2026",
+      "revised": "14th May 2026",
+      "status": "Published"
+    },
+    {
+      "period": "2026-02",
+      "file_name": "February-2026-AE-by-provider-lopYX.xls",
+      "title": "A&E Attendances & Emergency Admission monthly statistics, NHS and independent sector organisations in England",
+      "period_label": "February 2026",
+      "source": "SDCS data collection - MSitAE",
+      "basis": "Provider",
+      "published": "12th March 2026",
+      "revised": "",
+      "status": "Published"
+    },
+    {
+      "period": "2025-07",
+      "file_name": "July-2025-AE-by-provider-iX1Zj-revised.xls",
+      "title": "A&E Attendances & Emergency Admission monthly statistics, NHS and independent sector organisations in England",
+      "period_label": "July 2025",
+      "source": "SDCS data collection - MSitAE",
+      "basis": "Provider",
+      "published": "14th August 2025",
+      "revised": "13th November 2025",
+      "status": "Published"
+    },
+    {
+      "period": "2026-07",
+      "file_name": "July-26-AE-Revised-12.11.26-XLS-423KB-by-provider-ytS5f.xls",
+      "title": "A&E Attendances & Emergency Admission monthly statistics, NHS and independent sector organisations in England",
+      "period_label": "July 2026",
+      "source": "SDCS data collection - MSitAE",
+      "basis": "Provider",
+      "published": "13th August 2026",
+      "revised": "12th November 2026",
+      "status": "Published"
+    },
+    {
+      "period": "2025-06",
+      "file_name": "June-2025-AE-by-provider-CkkTE-revised.xls",
+      "title": "A&E Attendances & Emergency Admission monthly statistics, NHS and independent sector organisations in England",
+      "period_label": "June 2025",
+      "source": "SDCS data collection - MSitAE",
+      "basis": "Provider",
+      "published": "10th July 2025",
+      "revised": "13th November 2025",
+      "status": "Published"
+    },
+    {
+      "period": "2026-06",
+      "file_name": "June-26-AE-Revised-12.11.26-XLS-425KB-by-provider-6blE0.xls",
+      "title": "A&E Attendances & Emergency Admission monthly statistics, NHS and independent sector organisations in England",
+      "period_label": "June 2026",
+      "source": "SDCS data collection - MSitAE",
+      "basis": "Provider",
+      "published": "9th July 2026",
+      "revised": "12th November 2026",
+      "status": "Published"
+    },
+    {
+      "period": "2025-03",
+      "file_name": "March-2025-AE-by-provider-cAki3.xls",
+      "title": "A&E Attendances & Emergency Admission monthly statistics, NHS and independent sector organisations in England",
+      "period_label": "March 2025",
+      "source": "SDCS data collection - MSitAE",
+      "basis": "Provider",
+      "published": "10th April 2025",
+      "revised": "",
+      "status": "Published"
+    },
+    {
+      "period": "2026-03",
+      "file_name": "March-2026-AE-by-provider-sJh4x.xls",
+      "title": "A&E Attendances & Emergency Admission monthly statistics, NHS and independent sector organisations in England",
+      "period_label": "March 2026",
+      "source": "SDCS data collection - MSitAE",
+      "basis": "Provider",
+      "published": "16th April 2026",
+      "revised": "14th May 2026",
+      "status": "Published"
+    },
+    {
+      "period": "2025-05",
+      "file_name": "May-2025-AE-by-provider-RIgsW-revised.xls",
+      "title": "A&E Attendances & Emergency Admission monthly statistics, NHS and independent sector organisations in England",
+      "period_label": "May 2025",
+      "source": "SDCS data collection - MSitAE",
+      "basis": "Provider",
+      "published": "12th June 2025",
+      "revised": "13th November 2025",
+      "status": "Published"
+    },
+    {
+      "period": "2026-05",
+      "file_name": "May-2026-AE-Revised-12.11.26-XLS-424KB-by-provider-4bxDb.xls",
+      "title": "A&E Attendances & Emergency Admission monthly statistics, NHS and independent sector organisations in England",
+      "period_label": "May 2026",
+      "source": "SDCS data collection - MSitAE",
+      "basis": "Provider",
+      "published": "11th June 2026",
+      "revised": "12th November 2026",
+      "status": "Published"
+    },
+    {
+      "period": "2026-01",
+      "file_name": "Monthly-AE-January-2026-Provider-revised-lqb32.xls",
+      "title": "A&E Attendances & Emergency Admission monthly statistics, NHS and independent sector organisations in England",
+      "period_label": "January 2026",
+      "source": "SDCS data collection - MSitAE",
+      "basis": "Provider",
+      "published": "12th February 2026",
+      "revised": "14th May 2026",
+      "status": "Published"
+    },
+    {
+      "period": "2025-11",
+      "file_name": "November-2025-AE-by-provider-revised-98BKJ.xls",
+      "title": "A&E Attendances & Emergency Admission monthly statistics, NHS and independent sector organisations in England",
+      "period_label": "November 2025",
+      "source": "SDCS data collection - MSitAE",
+      "basis": "Provider",
+      "published": "11th December 2025",
+      "revised": "14th May 2026",
+      "status": "Published"
+    },
+    {
+      "period": "2025-10",
+      "file_name": "October-2025-AE-by-provider-XzO71.xls",
+      "title": "A&E Attendances & Emergency Admission monthly statistics, NHS and independent sector organisations in England",
+      "period_label": "October 2025",
+      "source": "SDCS data collection - MSitAE",
+      "basis": "Provider",
+      "published": "13th November 2025",
+      "revised": "14th May 2026",
+      "status": "Published"
+    },
+    {
+      "period": "2026-10",
+      "file_name": "October-26-AE-by-provider-00Qp3.xls",
+      "title": "A&E Attendances & Emergency Admission monthly statistics, NHS and independent sector organisations in England",
+      "period_label": "October 26",
+      "source": "SDCS data collection - MSitAE",
+      "basis": "Provider",
+      "published": "12th November 2026",
+      "revised": "",
+      "status": "Published"
+    },
+    {
+      "period": "2025-09",
+      "file_name": "September-2025-AE-by-provider-eEVFy-revised.xls",
+      "title": "A&E Attendances & Emergency Admission monthly statistics, NHS and independent sector organisations in England",
+      "period_label": "September 2025",
+      "source": "SDCS data collection - MSitAE",
+      "basis": "Provider",
+      "published": "9th October 2025",
+      "revised": "13th November 2025",
+      "status": "Published"
+    },
+    {
+      "period": "2026-09",
+      "file_name": "September-26-AE-by-provider-B5lUR.xls",
+      "title": "A&E Attendances & Emergency Admission monthly statistics, NHS and independent sector organisations in England",
+      "period_label": "September 26",
+      "source": "SDCS data collection - MSitAE",
+      "basis": "Provider",
+      "published": "8th October 2026",
+      "revised": "",
+      "status": "Published"
+    }
+  ],
+  "csv_checks": [
+    {
+      "period": "2025-04",
+      "file_name": "April-2025-CSV-revised.csv",
+      "rows": 198,
+      "total_rows_excluded": 1,
+      "headers": [
+        "Period",
+        "Org Code",
+        "Parent Org",
+        "Org name",
+        "A&E attendances Type 1",
+        "A&E attendances Type 2",
+        "A&E attendances Other A&E Department",
+        "A&E attendances Booked Appointments Type 1",
+        "A&E attendances Booked Appointments Type 2",
+        "A&E attendances Booked Appointments Other Department",
+        "Attendances over 4hrs Type 1",
+        "Attendances over 4hrs Type 2",
+        "Attendances over 4hrs Other Department",
+        "Attendances over 4hrs Booked Appointments Type 1",
+        "Attendances over 4hrs Booked Appointments Type 2",
+        "Attendances over 4hrs Booked Appointments Other Department",
+        "Patients who have waited 4-12 hs from DTA to admission",
+        "Patients who have waited 12+ hrs from DTA to admission",
+        "Emergency admissions via A&E - Type 1",
+        "Emergency admissions via A&E - Type 2",
+        "Emergency admissions via A&E - Other A&E department",
+        "Other emergency admissions"
+      ],
+      "periods": [
+        "MSitAE-APRIL-2025"
+      ],
+      "duplicate_period_code": 0,
+      "suppressed_values": 0,
+      "blank_values": 0,
+      "xls_comparison": {
+        "differences": [],
+        "csv_attendance": [
+          1354959.0,
+          49112.0,
+          805616.0
+        ],
+        "csv_booked": [
+          33654.0,
+          626.0,
+          53454.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "period": "2026-04",
+      "file_name": "April-2026-Revised-12.11.26-CSV-28KB-aW27FD.csv",
+      "rows": 190,
+      "total_rows_excluded": 1,
+      "headers": [
+        "Period",
+        "Org Code",
+        "Parent Org",
+        "Org name",
+        "A&E attendances Type 1",
+        "A&E attendances Type 2",
+        "A&E attendances Other A&E Department",
+        "A&E attendances Booked Appointments Type 1",
+        "A&E attendances Booked Appointments Type 2",
+        "A&E attendances Booked Appointments Other Department",
+        "Attendances over 4hrs Type 1",
+        "Attendances over 4hrs Type 2",
+        "Attendances over 4hrs Other Department",
+        "Attendances over 4hrs Booked Appointments Type 1",
+        "Attendances over 4hrs Booked Appointments Type 2",
+        "Attendances over 4hrs Booked Appointments Other Department",
+        "Patients who have waited 4-12 hs from DTA to admission",
+        "Patients who have waited 12+ hrs from DTA to admission",
+        "Emergency admissions via A&E - Type 1",
+        "Emergency admissions via A&E - Type 2",
+        "Emergency admissions via A&E - Other A&E department",
+        "Other emergency admissions"
+      ],
+      "periods": [
+        "MSitAE-APRIL-2026"
+      ],
+      "duplicate_period_code": 0,
+      "suppressed_values": 0,
+      "blank_values": 0,
+      "xls_comparison": {
+        "differences": [],
+        "csv_attendance": [
+          1405549.0,
+          52352.0,
+          816307.0
+        ],
+        "csv_booked": [
+          26082.0,
+          511.0,
+          47184.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "period": "2025-08",
+      "file_name": "August-2025-CSV-revised.csv",
+      "rows": 201,
+      "total_rows_excluded": 1,
+      "headers": [
+        "Period",
+        "Org Code",
+        "Parent Org",
+        "Org name",
+        "A&E attendances Type 1",
+        "A&E attendances Type 2",
+        "A&E attendances Other A&E Department",
+        "A&E attendances Booked Appointments Type 1",
+        "A&E attendances Booked Appointments Type 2",
+        "A&E attendances Booked Appointments Other Department",
+        "Attendances over 4hrs Type 1",
+        "Attendances over 4hrs Type 2",
+        "Attendances over 4hrs Other Department",
+        "Attendances over 4hrs Booked Appointments Type 1",
+        "Attendances over 4hrs Booked Appointments Type 2",
+        "Attendances over 4hrs Booked Appointments Other Department",
+        "Patients who have waited 4-12 hs from DTA to admission",
+        "Patients who have waited 12+ hrs from DTA to admission",
+        "Emergency admissions via A&E - Type 1",
+        "Emergency admissions via A&E - Type 2",
+        "Emergency admissions via A&E - Other A&E department",
+        "Other emergency admissions"
+      ],
+      "periods": [
+        "MSitAE-AUGUST-2025"
+      ],
+      "duplicate_period_code": 0,
+      "suppressed_values": 0,
+      "blank_values": 0,
+      "xls_comparison": {
+        "differences": [],
+        "csv_attendance": [
+          1351631.0,
+          48479.0,
+          782613.0
+        ],
+        "csv_booked": [
+          32239.0,
+          605.0,
+          51370.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "period": "2026-08",
+      "file_name": "August-2026-Revised-12.11.26-CSV-28KB-Pq49Sq.csv",
+      "rows": 191,
+      "total_rows_excluded": 1,
+      "headers": [
+        "Period",
+        "Org Code",
+        "Parent Org",
+        "Org name",
+        "A&E attendances Type 1",
+        "A&E attendances Type 2",
+        "A&E attendances Other A&E Department",
+        "A&E attendances Booked Appointments Type 1",
+        "A&E attendances Booked Appointments Type 2",
+        "A&E attendances Booked Appointments Other Department",
+        "Attendances over 4hrs Type 1",
+        "Attendances over 4hrs Type 2",
+        "Attendances over 4hrs Other Department",
+        "Attendances over 4hrs Booked Appointments Type 1",
+        "Attendances over 4hrs Booked Appointments Type 2",
+        "Attendances over 4hrs Booked Appointments Other Department",
+        "Patients who have waited 4-12 hs from DTA to admission",
+        "Patients who have waited 12+ hrs from DTA to admission",
+        "Emergency admissions via A&E - Type 1",
+        "Emergency admissions via A&E - Type 2",
+        "Emergency admissions via A&E - Other A&E department",
+        "Other emergency admissions"
+      ],
+      "periods": [
+        "MSitAE-AUGUST-2026"
+      ],
+      "duplicate_period_code": 0,
+      "suppressed_values": 0,
+      "blank_values": 0,
+      "xls_comparison": {
+        "differences": [],
+        "csv_attendance": [
+          1407335.0,
+          52483.0,
+          806830.0
+        ],
+        "csv_booked": [
+          28588.0,
+          399.0,
+          48643.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "period": "2026-02",
+      "file_name": "February-2026-CSV-Dl8t54.csv",
+      "rows": 197,
+      "total_rows_excluded": 1,
+      "headers": [
+        "Period",
+        "Org Code",
+        "Parent Org",
+        "Org name",
+        "A&E attendances Type 1",
+        "A&E attendances Type 2",
+        "A&E attendances Other A&E Department",
+        "A&E attendances Booked Appointments Type 1",
+        "A&E attendances Booked Appointments Type 2",
+        "A&E attendances Booked Appointments Other Department",
+        "Attendances over 4hrs Type 1",
+        "Attendances over 4hrs Type 2",
+        "Attendances over 4hrs Other Department",
+        "Attendances over 4hrs Booked Appointments Type 1",
+        "Attendances over 4hrs Booked Appointments Type 2",
+        "Attendances over 4hrs Booked Appointments Other Department",
+        "Patients who have waited 4-12 hs from DTA to admission",
+        "Patients who have waited 12+ hrs from DTA to admission",
+        "Emergency admissions via A&E - Type 1",
+        "Emergency admissions via A&E - Type 2",
+        "Emergency admissions via A&E - Other A&E department",
+        "Other emergency admissions"
+      ],
+      "periods": [
+        "MSitAE-FEBRUARY-2026"
+      ],
+      "duplicate_period_code": 0,
+      "suppressed_values": 0,
+      "blank_values": 0,
+      "xls_comparison": {
+        "differences": [],
+        "csv_attendance": [
+          1271830.0,
+          47756.0,
+          723986.0
+        ],
+        "csv_booked": [
+          26175.0,
+          477.0,
+          47226.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "period": "2025-07",
+      "file_name": "July-2025-CSV-revised.csv",
+      "rows": 201,
+      "total_rows_excluded": 1,
+      "headers": [
+        "Period",
+        "Org Code",
+        "Parent Org",
+        "Org name",
+        "A&E attendances Type 1",
+        "A&E attendances Type 2",
+        "A&E attendances Other A&E Department",
+        "A&E attendances Booked Appointments Type 1",
+        "A&E attendances Booked Appointments Type 2",
+        "A&E attendances Booked Appointments Other Department",
+        "Attendances over 4hrs Type 1",
+        "Attendances over 4hrs Type 2",
+        "Attendances over 4hrs Other Department",
+        "Attendances over 4hrs Booked Appointments Type 1",
+        "Attendances over 4hrs Booked Appointments Type 2",
+        "Attendances over 4hrs Booked Appointments Other Department",
+        "Patients who have waited 4-12 hs from DTA to admission",
+        "Patients who have waited 12+ hrs from DTA to admission",
+        "Emergency admissions via A&E - Type 1",
+        "Emergency admissions via A&E - Type 2",
+        "Emergency admissions via A&E - Other A&E department",
+        "Other emergency admissions"
+      ],
+      "periods": [
+        "MSitAE-JULY-2025"
+      ],
+      "duplicate_period_code": 0,
+      "suppressed_values": 0,
+      "blank_values": 0,
+      "xls_comparison": {
+        "differences": [],
+        "csv_attendance": [
+          1433180.0,
+          52429.0,
+          834765.0
+        ],
+        "csv_booked": [
+          35870.0,
+          560.0,
+          52062.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "period": "2026-07",
+      "file_name": "July-2026-Revised-12.11.26-CSV-28KB-ws81YT.csv",
+      "rows": 191,
+      "total_rows_excluded": 1,
+      "headers": [
+        "Period",
+        "Org Code",
+        "Parent Org",
+        "Org name",
+        "A&E attendances Type 1",
+        "A&E attendances Type 2",
+        "A&E attendances Other A&E Department",
+        "A&E attendances Booked Appointments Type 1",
+        "A&E attendances Booked Appointments Type 2",
+        "A&E attendances Booked Appointments Other Department",
+        "Attendances over 4hrs Type 1",
+        "Attendances over 4hrs Type 2",
+        "Attendances over 4hrs Other Department",
+        "Attendances over 4hrs Booked Appointments Type 1",
+        "Attendances over 4hrs Booked Appointments Type 2",
+        "Attendances over 4hrs Booked Appointments Other Department",
+        "Patients who have waited 4-12 hs from DTA to admission",
+        "Patients who have waited 12+ hrs from DTA to admission",
+        "Emergency admissions via A&E - Type 1",
+        "Emergency admissions via A&E - Type 2",
+        "Emergency admissions via A&E - Other A&E department",
+        "Other emergency admissions"
+      ],
+      "periods": [
+        "MSitAE-JULY-2026"
+      ],
+      "duplicate_period_code": 0,
+      "suppressed_values": 0,
+      "blank_values": 0,
+      "xls_comparison": {
+        "differences": [],
+        "csv_attendance": [
+          1487721.0,
+          56912.0,
+          866431.0
+        ],
+        "csv_booked": [
+          27706.0,
+          460.0,
+          47988.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "period": "2025-06",
+      "file_name": "June-2025-CSV-revised.csv",
+      "rows": 201,
+      "total_rows_excluded": 1,
+      "headers": [
+        "Period",
+        "Org Code",
+        "Parent Org",
+        "Org name",
+        "A&E attendances Type 1",
+        "A&E attendances Type 2",
+        "A&E attendances Other A&E Department",
+        "A&E attendances Booked Appointments Type 1",
+        "A&E attendances Booked Appointments Type 2",
+        "A&E attendances Booked Appointments Other Department",
+        "Attendances over 4hrs Type 1",
+        "Attendances over 4hrs Type 2",
+        "Attendances over 4hrs Other Department",
+        "Attendances over 4hrs Booked Appointments Type 1",
+        "Attendances over 4hrs Booked Appointments Type 2",
+        "Attendances over 4hrs Booked Appointments Other Department",
+        "Patients who have waited 4-12 hs from DTA to admission",
+        "Patients who have waited 12+ hrs from DTA to admission",
+        "Emergency admissions via A&E - Type 1",
+        "Emergency admissions via A&E - Type 2",
+        "Emergency admissions via A&E - Other A&E department",
+        "Other emergency admissions"
+      ],
+      "periods": [
+        "MSitAE-JUNE-2025"
+      ],
+      "duplicate_period_code": 0,
+      "suppressed_values": 0,
+      "blank_values": 0,
+      "xls_comparison": {
+        "differences": [],
+        "csv_attendance": [
+          1395330.0,
+          50843.0,
+          821993.0
+        ],
+        "csv_booked": [
+          33233.0,
+          775.0,
+          49407.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "period": "2026-06",
+      "file_name": "June-2026-Revised-12.11.26-CSV-28KB-Re79AS.csv",
+      "rows": 192,
+      "total_rows_excluded": 1,
+      "headers": [
+        "Period",
+        "Org Code",
+        "Parent Org",
+        "Org name",
+        "A&E attendances Type 1",
+        "A&E attendances Type 2",
+        "A&E attendances Other A&E Department",
+        "A&E attendances Booked Appointments Type 1",
+        "A&E attendances Booked Appointments Type 2",
+        "A&E attendances Booked Appointments Other Department",
+        "Attendances over 4hrs Type 1",
+        "Attendances over 4hrs Type 2",
+        "Attendances over 4hrs Other Department",
+        "Attendances over 4hrs Booked Appointments Type 1",
+        "Attendances over 4hrs Booked Appointments Type 2",
+        "Attendances over 4hrs Booked Appointments Other Department",
+        "Patients who have waited 4-12 hs from DTA to admission",
+        "Patients who have waited 12+ hrs from DTA to admission",
+        "Emergency admissions via A&E - Type 1",
+        "Emergency admissions via A&E - Type 2",
+        "Emergency admissions via A&E - Other A&E department",
+        "Other emergency admissions"
+      ],
+      "periods": [
+        "MSitAE-JUNE-2026"
+      ],
+      "duplicate_period_code": 0,
+      "suppressed_values": 0,
+      "blank_values": 0,
+      "xls_comparison": {
+        "differences": [],
+        "csv_attendance": [
+          1459491.0,
+          54348.0,
+          848536.0
+        ],
+        "csv_booked": [
+          27502.0,
+          542.0,
+          47604.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "period": "2025-05",
+      "file_name": "May-2025-CSV-revised.csv",
+      "rows": 200,
+      "total_rows_excluded": 1,
+      "headers": [
+        "Period",
+        "Org Code",
+        "Parent Org",
+        "Org name",
+        "A&E attendances Type 1",
+        "A&E attendances Type 2",
+        "A&E attendances Other A&E Department",
+        "A&E attendances Booked Appointments Type 1",
+        "A&E attendances Booked Appointments Type 2",
+        "A&E attendances Booked Appointments Other Department",
+        "Attendances over 4hrs Type 1",
+        "Attendances over 4hrs Type 2",
+        "Attendances over 4hrs Other Department",
+        "Attendances over 4hrs Booked Appointments Type 1",
+        "Attendances over 4hrs Booked Appointments Type 2",
+        "Attendances over 4hrs Booked Appointments Other Department",
+        "Patients who have waited 4-12 hs from DTA to admission",
+        "Patients who have waited 12+ hrs from DTA to admission",
+        "Emergency admissions via A&E - Type 1",
+        "Emergency admissions via A&E - Type 2",
+        "Emergency admissions via A&E - Other A&E department",
+        "Other emergency admissions"
+      ],
+      "periods": [
+        "MSitAE-MAY-2025"
+      ],
+      "duplicate_period_code": 0,
+      "suppressed_values": 0,
+      "blank_values": 0,
+      "xls_comparison": {
+        "differences": [],
+        "csv_attendance": [
+          1419306.0,
+          50370.0,
+          839622.0
+        ],
+        "csv_booked": [
+          34174.0,
+          549.0,
+          53508.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "period": "2026-05",
+      "file_name": "May-2026-Revised-12.11.26-CSV-28KB-Ea65dF.csv",
+      "rows": 192,
+      "total_rows_excluded": 1,
+      "headers": [
+        "Period",
+        "Org Code",
+        "Parent Org",
+        "Org name",
+        "A&E attendances Type 1",
+        "A&E attendances Type 2",
+        "A&E attendances Other A&E Department",
+        "A&E attendances Booked Appointments Type 1",
+        "A&E attendances Booked Appointments Type 2",
+        "A&E attendances Booked Appointments Other Department",
+        "Attendances over 4hrs Type 1",
+        "Attendances over 4hrs Type 2",
+        "Attendances over 4hrs Other Department",
+        "Attendances over 4hrs Booked Appointments Type 1",
+        "Attendances over 4hrs Booked Appointments Type 2",
+        "Attendances over 4hrs Booked Appointments Other Department",
+        "Patients who have waited 4-12 hs from DTA to admission",
+        "Patients who have waited 12+ hrs from DTA to admission",
+        "Emergency admissions via A&E - Type 1",
+        "Emergency admissions via A&E - Type 2",
+        "Emergency admissions via A&E - Other A&E department",
+        "Other emergency admissions"
+      ],
+      "periods": [
+        "MSitAE-MAY-2026"
+      ],
+      "duplicate_period_code": 0,
+      "suppressed_values": 0,
+      "blank_values": 0,
+      "xls_comparison": {
+        "differences": [],
+        "csv_attendance": [
+          1465411.0,
+          52381.0,
+          861799.0
+        ],
+        "csv_booked": [
+          27393.0,
+          439.0,
+          50961.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "period": "2025-12",
+      "file_name": "Monthly-AE-December-2025-revised-g9Hy6.csv",
+      "rows": 197,
+      "total_rows_excluded": 1,
+      "headers": [
+        "Period",
+        "Org Code",
+        "Parent Org",
+        "Org name",
+        "A&E attendances Type 1",
+        "A&E attendances Type 2",
+        "A&E attendances Other A&E Department",
+        "A&E attendances Booked Appointments Type 1",
+        "A&E attendances Booked Appointments Type 2",
+        "A&E attendances Booked Appointments Other Department",
+        "Attendances over 4hrs Type 1",
+        "Attendances over 4hrs Type 2",
+        "Attendances over 4hrs Other Department",
+        "Attendances over 4hrs Booked Appointments Type 1",
+        "Attendances over 4hrs Booked Appointments Type 2",
+        "Attendances over 4hrs Booked Appointments Other Department",
+        "Patients who have waited 4-12 hs from DTA to admission",
+        "Patients who have waited 12+ hrs from DTA to admission",
+        "Emergency admissions via A&E - Type 1",
+        "Emergency admissions via A&E - Type 2",
+        "Emergency admissions via A&E - Other A&E department",
+        "Other emergency admissions"
+      ],
+      "periods": [
+        "MSitAE-DECEMBER-2025"
+      ],
+      "duplicate_period_code": 0,
+      "suppressed_values": 0,
+      "blank_values": 0,
+      "xls_comparison": {
+        "differences": [],
+        "csv_attendance": [
+          1407641.0,
+          47040.0,
+          785243.0
+        ],
+        "csv_booked": [
+          30566.0,
+          482.0,
+          55167.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "period": "2026-01",
+      "file_name": "Monthly-AE-January-2026-revised-3dker.csv",
+      "rows": 197,
+      "total_rows_excluded": 1,
+      "headers": [
+        "Period",
+        "Org Code",
+        "Parent Org",
+        "Org name",
+        "A&E attendances Type 1",
+        "A&E attendances Type 2",
+        "A&E attendances Other A&E Department",
+        "A&E attendances Booked Appointments Type 1",
+        "A&E attendances Booked Appointments Type 2",
+        "A&E attendances Booked Appointments Other Department",
+        "Attendances over 4hrs Type 1",
+        "Attendances over 4hrs Type 2",
+        "Attendances over 4hrs Other Department",
+        "Attendances over 4hrs Booked Appointments Type 1",
+        "Attendances over 4hrs Booked Appointments Type 2",
+        "Attendances over 4hrs Booked Appointments Other Department",
+        "Patients who have waited 4-12 hs from DTA to admission",
+        "Patients who have waited 12+ hrs from DTA to admission",
+        "Emergency admissions via A&E - Type 1",
+        "Emergency admissions via A&E - Type 2",
+        "Emergency admissions via A&E - Other A&E department",
+        "Other emergency admissions"
+      ],
+      "periods": [
+        "MSitAE-JANUARY-2026"
+      ],
+      "duplicate_period_code": 0,
+      "suppressed_values": 0,
+      "blank_values": 0,
+      "xls_comparison": {
+        "differences": [],
+        "csv_attendance": [
+          1405035.0,
+          50161.0,
+          780500.0
+        ],
+        "csv_booked": [
+          29722.0,
+          549.0,
+          53329.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "period": "2025-03",
+      "file_name": "Monthly-AE-March-2025.csv",
+      "rows": 198,
+      "total_rows_excluded": 1,
+      "headers": [
+        "Period",
+        "Org Code",
+        "Parent Org",
+        "Org name",
+        "A&E attendances Type 1",
+        "A&E attendances Type 2",
+        "A&E attendances Other A&E Department",
+        "A&E attendances Booked Appointments Type 1",
+        "A&E attendances Booked Appointments Type 2",
+        "A&E attendances Booked Appointments Other Department",
+        "Attendances over 4hrs Type 1",
+        "Attendances over 4hrs Type 2",
+        "Attendances over 4hrs Other Department",
+        "Attendances over 4hrs Booked Appointments Type 1",
+        "Attendances over 4hrs Booked Appointments Type 2",
+        "Attendances over 4hrs Booked Appointments Other Department",
+        "Patients who have waited 4-12 hs from DTA to admission",
+        "Patients who have waited 12+ hrs from DTA to admission",
+        "Emergency admissions via A&E - Type 1",
+        "Emergency admissions via A&E - Type 2",
+        "Emergency admissions via A&E - Other A&E department",
+        "Other emergency admissions"
+      ],
+      "periods": [
+        "MSitAE-MARCH-2025"
+      ],
+      "duplicate_period_code": 0,
+      "suppressed_values": 0,
+      "blank_values": 0,
+      "xls_comparison": {
+        "differences": [],
+        "csv_attendance": [
+          1418235.0,
+          50646.0,
+          830779.0
+        ],
+        "csv_booked": [
+          32451.0,
+          591.0,
+          56362.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "period": "2026-03",
+      "file_name": "Monthly-AE-March-2026-revised-flkg42.csv",
+      "rows": 199,
+      "total_rows_excluded": 1,
+      "headers": [
+        "Period",
+        "Org Code",
+        "Parent Org",
+        "Org name",
+        "A&E attendances Type 1",
+        "A&E attendances Type 2",
+        "A&E attendances Other A&E Department",
+        "A&E attendances Booked Appointments Type 1",
+        "A&E attendances Booked Appointments Type 2",
+        "A&E attendances Booked Appointments Other Department",
+        "Attendances over 4hrs Type 1",
+        "Attendances over 4hrs Type 2",
+        "Attendances over 4hrs Other Department",
+        "Attendances over 4hrs Booked Appointments Type 1",
+        "Attendances over 4hrs Booked Appointments Type 2",
+        "Attendances over 4hrs Booked Appointments Other Department",
+        "Patients who have waited 4-12 hs from DTA to admission",
+        "Patients who have waited 12+ hrs from DTA to admission",
+        "Emergency admissions via A&E - Type 1",
+        "Emergency admissions via A&E - Type 2",
+        "Emergency admissions via A&E - Other A&E department",
+        "Other emergency admissions"
+      ],
+      "periods": [
+        "MSitAE-MARCH-2026"
+      ],
+      "duplicate_period_code": 0,
+      "suppressed_values": 0,
+      "blank_values": 0,
+      "xls_comparison": {
+        "differences": [],
+        "csv_attendance": [
+          1451010.0,
+          54862.0,
+          845475.0
+        ],
+        "csv_booked": [
+          27134.0,
+          531.0,
+          53260.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "period": "2025-11",
+      "file_name": "Monthly-AE-Nov-25-CSV-revised.csv",
+      "rows": 197,
+      "total_rows_excluded": 1,
+      "headers": [
+        "Period",
+        "Org Code",
+        "Parent Org",
+        "Org name",
+        "A&E attendances Type 1",
+        "A&E attendances Type 2",
+        "A&E attendances Other A&E Department",
+        "A&E attendances Booked Appointments Type 1",
+        "A&E attendances Booked Appointments Type 2",
+        "A&E attendances Booked Appointments Other Department",
+        "Attendances over 4hrs Type 1",
+        "Attendances over 4hrs Type 2",
+        "Attendances over 4hrs Other Department",
+        "Attendances over 4hrs Booked Appointments Type 1",
+        "Attendances over 4hrs Booked Appointments Type 2",
+        "Attendances over 4hrs Booked Appointments Other Department",
+        "Patients who have waited 4-12 hs from DTA to admission",
+        "Patients who have waited 12+ hrs from DTA to admission",
+        "Emergency admissions via A&E - Type 1",
+        "Emergency admissions via A&E - Type 2",
+        "Emergency admissions via A&E - Other A&E department",
+        "Other emergency admissions"
+      ],
+      "periods": [
+        "MSitAE-NOVEMBER-2025"
+      ],
+      "duplicate_period_code": 0,
+      "suppressed_values": 0,
+      "blank_values": 0,
+      "xls_comparison": {
+        "differences": [],
+        "csv_attendance": [
+          1420033.0,
+          49176.0,
+          794353.0
+        ],
+        "csv_booked": [
+          30111.0,
+          549.0,
+          52824.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "period": "2025-10",
+      "file_name": "Monthly-AE-October-2025-revised-fly02sk.csv",
+      "rows": 197,
+      "total_rows_excluded": 1,
+      "headers": [
+        "Period",
+        "Org Code",
+        "Parent Org",
+        "Org name",
+        "A&E attendances Type 1",
+        "A&E attendances Type 2",
+        "A&E attendances Other A&E Department",
+        "A&E attendances Booked Appointments Type 1",
+        "A&E attendances Booked Appointments Type 2",
+        "A&E attendances Booked Appointments Other Department",
+        "Attendances over 4hrs Type 1",
+        "Attendances over 4hrs Type 2",
+        "Attendances over 4hrs Other Department",
+        "Attendances over 4hrs Booked Appointments Type 1",
+        "Attendances over 4hrs Booked Appointments Type 2",
+        "Attendances over 4hrs Booked Appointments Other Department",
+        "Patients who have waited 4-12 hs from DTA to admission",
+        "Patients who have waited 12+ hrs from DTA to admission",
+        "Emergency admissions via A&E - Type 1",
+        "Emergency admissions via A&E - Type 2",
+        "Emergency admissions via A&E - Other A&E department",
+        "Other emergency admissions"
+      ],
+      "periods": [
+        "MSitAE-OCTOBER-2025"
+      ],
+      "duplicate_period_code": 0,
+      "suppressed_values": 0,
+      "blank_values": 0,
+      "xls_comparison": {
+        "differences": [],
+        "csv_attendance": [
+          1449480.0,
+          54142.0,
+          814120.0
+        ],
+        "csv_booked": [
+          31742.0,
+          614.0,
+          51168.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "period": "2026-10",
+      "file_name": "October-2026-CSV-WD35qg.csv",
+      "rows": 191,
+      "total_rows_excluded": 1,
+      "headers": [
+        "Period",
+        "Org Code",
+        "Parent Org",
+        "Org name",
+        "A&E attendances Type 1",
+        "A&E attendances Type 2",
+        "A&E attendances Other A&E Department",
+        "A&E attendances Booked Appointments Type 1",
+        "A&E attendances Booked Appointments Type 2",
+        "A&E attendances Booked Appointments Other Department",
+        "Attendances over 4hrs Type 1",
+        "Attendances over 4hrs Type 2",
+        "Attendances over 4hrs Other Department",
+        "Attendances over 4hrs Booked Appointments Type 1",
+        "Attendances over 4hrs Booked Appointments Type 2",
+        "Attendances over 4hrs Booked Appointments Other Department",
+        "Patients who have waited 4-12 hs from DTA to admission",
+        "Patients who have waited 12+ hrs from DTA to admission",
+        "Emergency admissions via A&E - Type 1",
+        "Emergency admissions via A&E - Type 2",
+        "Emergency admissions via A&E - Other A&E department",
+        "Other emergency admissions"
+      ],
+      "periods": [
+        "MSitAE-OCTOBER-2026"
+      ],
+      "duplicate_period_code": 0,
+      "suppressed_values": 0,
+      "blank_values": 0,
+      "xls_comparison": {
+        "differences": [],
+        "csv_attendance": [
+          1519786.0,
+          55359.0,
+          848736.0
+        ],
+        "csv_booked": [
+          28494.0,
+          572.0,
+          48052.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "period": "2025-09",
+      "file_name": "September-2025-CSV-revised.csv",
+      "rows": 201,
+      "total_rows_excluded": 1,
+      "headers": [
+        "Period",
+        "Org Code",
+        "Parent Org",
+        "Org name",
+        "A&E attendances Type 1",
+        "A&E attendances Type 2",
+        "A&E attendances Other A&E Department",
+        "A&E attendances Booked Appointments Type 1",
+        "A&E attendances Booked Appointments Type 2",
+        "A&E attendances Booked Appointments Other Department",
+        "Attendances over 4hrs Type 1",
+        "Attendances over 4hrs Type 2",
+        "Attendances over 4hrs Other Department",
+        "Attendances over 4hrs Booked Appointments Type 1",
+        "Attendances over 4hrs Booked Appointments Type 2",
+        "Attendances over 4hrs Booked Appointments Other Department",
+        "Patients who have waited 4-12 hs from DTA to admission",
+        "Patients who have waited 12+ hrs from DTA to admission",
+        "Emergency admissions via A&E - Type 1",
+        "Emergency admissions via A&E - Type 2",
+        "Emergency admissions via A&E - Other A&E department",
+        "Other emergency admissions"
+      ],
+      "periods": [
+        "MSitAE-SEPTEMBER-2025"
+      ],
+      "duplicate_period_code": 0,
+      "suppressed_values": 0,
+      "blank_values": 0,
+      "xls_comparison": {
+        "differences": [],
+        "csv_attendance": [
+          1385429.0,
+          50116.0,
+          791957.0
+        ],
+        "csv_booked": [
+          32011.0,
+          617.0,
+          50092.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "period": "2026-09",
+      "file_name": "September-2026-CSV-Re72Eh.csv",
+      "rows": 191,
+      "total_rows_excluded": 1,
+      "headers": [
+        "Period",
+        "Org Code",
+        "Parent Org",
+        "Org name",
+        "A&E attendances Type 1",
+        "A&E attendances Type 2",
+        "A&E attendances Other A&E Department",
+        "A&E attendances Booked Appointments Type 1",
+        "A&E attendances Booked Appointments Type 2",
+        "A&E attendances Booked Appointments Other Department",
+        "Attendances over 4hrs Type 1",
+        "Attendances over 4hrs Type 2",
+        "Attendances over 4hrs Other Department",
+        "Attendances over 4hrs Booked Appointments Type 1",
+        "Attendances over 4hrs Booked Appointments Type 2",
+        "Attendances over 4hrs Booked Appointments Other Department",
+        "Patients who have waited 4-12 hs from DTA to admission",
+        "Patients who have waited 12+ hrs from DTA to admission",
+        "Emergency admissions via A&E - Type 1",
+        "Emergency admissions via A&E - Type 2",
+        "Emergency admissions via A&E - Other A&E department",
+        "Other emergency admissions"
+      ],
+      "periods": [
+        "MSitAE-SEPTEMBER-2026"
+      ],
+      "duplicate_period_code": 0,
+      "suppressed_values": 0,
+      "blank_values": 0,
+      "xls_comparison": {
+        "differences": [],
+        "csv_attendance": [
+          1475440.0,
+          55014.0,
+          839337.0
+        ],
+        "csv_booked": [
+          27709.0,
+          499.0,
+          46744.0
+        ]
+      },
+      "status": "PASS"
+    }
+  ],
+  "ecds_checks": [
+    {
+      "file_name": "ECDS_Activity_Provisional_Oct_2026-11-05_060845_JDRLP9.xlsx",
+      "sheets": [
+        "Overview",
+        "Summary",
+        "Age",
+        "Age T1",
+        "Gender",
+        "Gender T1",
+        "Ethnicity",
+        "Ethnicity T1",
+        "Chief Complaint",
+        "Chief Complaint T1",
+        "Frailty",
+        "Frailty T1"
+      ],
+      "caveats": {
+        "small_site_exclusion": true,
+        "suppression": true,
+        "rounding": true,
+        "experimental": true,
+        "provisional": true
+      },
+      "performance": null
+    },
+    {
+      "file_name": "ECDS_Performance_Provisional_Oct_2026-11-05_053934_97BJA4.xlsx",
+      "sheets": [
+        "Overview",
+        "4 Hour Performance",
+        "12 Hour Performance",
+        "Mental Health",
+        "Paediatric Performance"
+      ],
+      "caveats": {
+        "small_site_exclusion": true,
+        "suppression": true,
+        "rounding": true,
+        "experimental": true,
+        "provisional": true
+      },
+      "performance": {
+        "numerator": 1604647.0,
+        "over_4h": 631413.0,
+        "stored_percentage": 0.6065097183368056,
+        "calculated_percentage": 0.6065097183368056,
+        "matches": true
+      }
+    }
+  ],
+  "time_series": {
+    "sheets": [
+      "Activity",
+      "Performance",
+      "Booking",
+      "Notes",
+      "Chart Data",
+      "Charts"
+    ],
+    "activity_period_rows": 195,
+    "first_serial": 40391.0,
+    "last_serial": 46296.0,
+    "monotonic": true,
+    "last_performance_values": [
+      46296.0,
+      931279,
+      53210.0,
+      865376.0,
+      1849865,
+      617001
+    ],
+    "notes_text": "Title: A&E Attendances & Emergency Admission statistics, NHS and independent sector organisations in England \u0002\u0000Notes:     "
+  },
+  "time_series_cross_check": {
+    "monthly_total": 2500999,
+    "monthly_lt4": 1849865,
+    "time_series_total": 2500999,
+    "time_series_lt4": 1849865,
+    "total_matches": true,
+    "lt4_matches": true
+  }
+}

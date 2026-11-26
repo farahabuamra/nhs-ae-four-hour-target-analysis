@@ -1,0 +1,47 @@
+period,family,file_name,expected_bytes,actual_bytes,bytes_ok,sha256_ok,status
+2025-04,Monthly A&E Return,April-2025-AE-by-provider-sfo2q-revised.xls,436736,436736,True,True,PASS
+2025-04,Monthly A&E Return,April-2025-CSV-revised.csv,28844,28844,True,True,PASS
+2026-04,Monthly A&E Return,April-2026-Revised-12.11.26-CSV-28KB-aW27FD.csv,27916,27916,True,True,PASS
+2026-04,Monthly A&E Return,April-26-AE-Revised-12.11.26-XLS-426KB-by-provider-NNZy9.xls,436224,436224,True,True,PASS
+2025-08,Monthly A&E Return,August-2025-AE-by-provider-0G7Wh-revised-v2-1.xls,442880,442880,True,True,PASS
+2025-08,Monthly A&E Return,August-2025-CSV-revised.csv,29338,29338,True,True,PASS
+2026-08,Monthly A&E Return,August-2026-Revised-12.11.26-CSV-28KB-Pq49Sq.csv,28181,28181,True,True,PASS
+2026-08,Monthly A&E Return,August-26-AE-Revised-12.11.26-XLS-423KB-by-provider-AA43hu.xls,432640,432640,True,True,PASS
+2025-12,Monthly A&E Return,December-2025-AE-by-provider-revised-F5epgl.xls,437248,437248,True,True,PASS
+2026-10,ECDS,ECDS_Activity_Provisional_Oct_2026-11-05_060845_JDRLP9.xlsx,745303,745303,True,True,PASS
+2026-10,ECDS,ECDS_Performance_Provisional_Oct_2026-11-05_053934_97BJA4.xlsx,187729,187729,True,True,PASS
+2026-10,ECDS Commentary,ECDS_Supplementary_Analysis_Statistical_Commentary_October_2026_6L2V1N.pdf,134141,134141,True,True,PASS
+2026-02,Monthly A&E Return,February-2026-AE-by-provider-lopYX.xls,437760,437760,True,True,PASS
+2026-02,Monthly A&E Return,February-2026-CSV-Dl8t54.csv,29315,29315,True,True,PASS
+2025-07,Monthly A&E Return,July-2025-AE-by-provider-iX1Zj-revised.xls,439808,439808,True,True,PASS
+2025-07,Monthly A&E Return,July-2025-CSV-revised.csv,28992,28992,True,True,PASS
+2026-07,Monthly A&E Return,July-2026-Revised-12.11.26-CSV-28KB-ws81YT.csv,27844,27844,True,True,PASS
+2026-07,Monthly A&E Return,July-26-AE-Revised-12.11.26-XLS-423KB-by-provider-ytS5f.xls,433152,433152,True,True,PASS
+2025-06,Monthly A&E Return,June-2025-AE-by-provider-CkkTE-revised.xls,439808,439808,True,True,PASS
+2025-06,Monthly A&E Return,June-2025-CSV-revised.csv,28968,28968,True,True,PASS
+2026-06,Monthly A&E Return,June-2026-Revised-12.11.26-CSV-28KB-Re79AS.csv,27989,27989,True,True,PASS
+2026-06,Monthly A&E Return,June-26-AE-Revised-12.11.26-XLS-425KB-by-provider-6blE0.xls,434688,434688,True,True,PASS
+2025-03,Monthly A&E Return,March-2025-AE-by-provider-cAki3.xls,436736,436736,True,True,PASS
+2026-03,Monthly A&E Return,March-2026-AE-by-provider-sJh4x.xls,439296,439296,True,True,PASS
+2025-05,Monthly A&E Return,May-2025-AE-by-provider-RIgsW-revised.xls,438784,438784,True,True,PASS
+2025-05,Monthly A&E Return,May-2025-CSV-revised.csv,28685,28685,True,True,PASS
+2026-05,Monthly A&E Return,May-2026-AE-Revised-12.11.26-XLS-424KB-by-provider-4bxDb.xls,434176,434176,True,True,PASS
+2026-05,Monthly A&E Return,May-2026-Revised-12.11.26-CSV-28KB-Ea65dF.csv,27772,27772,True,True,PASS
+2025-12,Monthly A&E Return,Monthly-AE-December-2025-revised-g9Hy6.csv,29351,29351,True,True,PASS
+2026-01,Monthly A&E Return,Monthly-AE-January-2026-Provider-revised-lqb32.xls,437760,437760,True,True,PASS
+2026-01,Monthly A&E Return,Monthly-AE-January-2026-revised-3dker.csv,29188,29188,True,True,PASS
+2025-03,Monthly A&E Return,Monthly-AE-March-2025.csv,28883,28883,True,True,PASS
+2026-03,Monthly A&E Return,Monthly-AE-March-2026-revised-flkg42.csv,28953,28953,True,True,PASS
+2025-11,Monthly A&E Return,Monthly-AE-Nov-25-CSV-revised.csv,29327,29327,True,True,PASS
+2025-10,Monthly A&E Return,Monthly-AE-October-2025-revised-fly02sk.csv,29143,29143,True,True,PASS
+2010-08..2026-10,England Time Series,Monthly-AE-Time-Series-October-2026-Es49Qw.xls,455168,455168,True,True,PASS
+2025-11,Monthly A&E Return,November-2025-AE-by-provider-revised-98BKJ.xls,437248,437248,True,True,PASS
+2025-10,Monthly A&E Return,October-2025-AE-by-provider-XzO71.xls,437248,437248,True,True,PASS
+2026-10,Monthly A&E Return,October-2026-CSV-WD35qg.csv,28245,28245,True,True,PASS
+2026-10,Monthly A&E Return,October-26-AE-by-provider-00Qp3.xls,431104,431104,True,True,PASS
+2010-08..2026-10,England Time Series,Quarterly-Annual-Time-Series-Sw39Tc-Revised-12.11.26-XLS-178KB-after.xls,182272,182272,True,True,PASS
+2025-09,Monthly A&E Return,September-2025-AE-by-provider-eEVFy-revised.xls,439808,439808,True,True,PASS
+2025-09,Monthly A&E Return,September-2025-CSV-revised.csv,29977,29977,True,True,PASS
+2026-09,Monthly A&E Return,September-2026-CSV-Re72Eh.csv,28797,28797,True,True,PASS
+2026-09,Monthly A&E Return,September-26-AE-by-provider-B5lUR.xls,433152,433152,True,True,PASS
+2026-10,Monthly Commentary,Statistical-commentary-October-2026-DW43tf-1.pdf,243636,243636,True,True,PASS
